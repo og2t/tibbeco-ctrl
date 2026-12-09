@@ -15,8 +15,5 @@ __pycache__/
 # Generated at deploy
 app/BUILD
 
-# Personal notes
-ideas.txt
-
 # macOS
 .DS_Store
