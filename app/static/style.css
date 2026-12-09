@@ -100,6 +100,7 @@ button, select, input {
 button { cursor: pointer; font-weight: 600; }
 button.primary { background: var(--accent); color: #fff; border: 0; padding: 9px 20px; }
 button.ghost { background: transparent; }
+button.primary:disabled { opacity: .35; cursor: default; }
 .seg { display: grid; gap: 2px; background: var(--track); border-radius: 14px; padding: 4px; }
 .seg4 { grid-template-columns: repeat(4, 1fr); }
 .seg2 { grid-template-columns: repeat(2, auto); }

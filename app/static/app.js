@@ -404,6 +404,7 @@ function fillForm() {
   $("#devRow").hidden = S.devices.length < 2;
   sel.innerHTML = S.devices.map((d) => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
   if (s.device_id) sel.value = s.device_id;
+  updateSave();
 }
 
 function addWindow(w = { start: "06:00", end: "08:00" }) {
@@ -412,7 +413,7 @@ function addWindow(w = { start: "06:00", end: "08:00" }) {
   div.innerHTML = `<input type="time" value="${w.start}" required> – <input type="time" value="${w.end}" required><button type="button" class="ghost" aria-label="Remove">✕</button>`;
   div.querySelector("button").onclick = () => {
     div.remove();
-    formDirty = true;
+    updateSave();
   };
   $("#windows").append(div);
 }
@@ -438,14 +439,12 @@ const fmtH = (h) => [h >= 1 ? `${Math.floor(h)} h` : "", h % 1 ? `${Math.round((
 
 $("#addWin").onclick = () => {
   addWindow();
-  formDirty = true;
+  updateSave();
 };
-$("#settings").addEventListener("input", () => (formDirty = true));
-$("#settings").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = e.target;
+function formBody() {
+  const f = $("#settings");
   const num = (v) => (v === "" ? null : Number(v));
-  const body = {
+  return {
     auto: true,
     comfort_temp: num(f.comfort_temp.value),
     eco_temp: num(f.eco_temp.value),
@@ -460,6 +459,21 @@ $("#settings").addEventListener("submit", async (e) => {
     warmup_minutes: num(f.warmup_minutes.value) ?? 0,
     device_id: S.devices.length > 1 ? Number(f.device_id.value) : S.settings.device_id,
   };
+}
+
+// Save is only active when the form differs from the saved settings.
+function updateSave() {
+  if (!S) return;
+  const body = formBody();
+  formDirty = Object.keys(body).some((k) => JSON.stringify(body[k]) !== JSON.stringify(
+    k === "comfort_windows" ? (S.settings[k] || []).map((w) => ({ start: w.start, end: w.end })) : S.settings[k] ?? null));
+  $("#saveBtn").disabled = !formDirty;
+}
+
+$("#settings").addEventListener("input", updateSave);
+$("#settings").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = formBody();
   try {
     await api("/api/settings", { method: "PUT", body: JSON.stringify(body) });
     formDirty = false;
