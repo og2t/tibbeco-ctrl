@@ -1,5 +1,5 @@
 [Unit]
-Description=floorheat price-aware floor heating control
+Description=Tibbeco price-aware floor heating control
 After=network-online.target
 
 [Service]

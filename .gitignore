@@ -1,5 +1,5 @@
 # Secrets and local state: never commit
-floorheat.env
+tibbeco.env
 *.env
 !*.env.example
 data/

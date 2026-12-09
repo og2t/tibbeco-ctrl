@@ -11,7 +11,7 @@ async function api(path, opts = {}) {
       r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
       break;
     } catch (e) {
-      if (attempt >= 4) throw new Error("Can't reach the Pi. Is floorheat running?");
+      if (attempt >= 4) throw new Error("Can't reach the server. Is Tibbeco running?");
       await new Promise((res) => setTimeout(res, 1200));
     }
   }

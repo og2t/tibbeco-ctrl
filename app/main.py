@@ -34,7 +34,7 @@ def load_env_file(path: Path):
             os.environ.setdefault(k.strip(), v.strip().strip('"'))
 
 
-load_env_file(ROOT / "floorheat.env")
+load_env_file(ROOT / "tibbeco.env")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 TZ = ZoneInfo(os.environ.get("TZ_NAME", "Europe/Stockholm"))
