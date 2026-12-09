@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#e8553a">
+<title>Tibbeco</title>
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg">
+<link rel="apple-touch-icon" href="/static/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-top">
+      <h1 id="status">Tibbeco</h1>
+      <a href="#schedule" class="gear" aria-label="Schedule settings">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
+    </div>
+    <div class="stats">
+      <div class="main"><span class="k">Floor</span><span id="tFloor" class="v">–</span></div>
+      <div><span class="k">Room</span><span id="tRoom" class="v">–</span></div>
+      <div><span class="k">Set to</span><span id="tSet" class="v">–</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="sheet">
+  <div id="errors"></div>
+
+  <section>
+    <div class="row">
+      <h2>Mode</h2>
+    </div>
+    <div class="seg seg4" id="modes">
+      <button data-mode="auto">Auto</button>
+      <button data-mode="comfort">Comfort</button>
+      <button data-mode="eco">Eco</button>
+      <button data-mode="off">Off</button>
+    </div>
+    <p id="ovInfo" class="muted small"></p>
+  </section>
+
+  <section class="viz-root">
+    <div class="row">
+      <h2 id="chartTitle">Today</h2>
+      <div class="seg seg2" id="range">
+        <button data-range="today" class="on">Today</button>
+        <button data-range="tomorrow">Tomorrow</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="sw heat"></i>Comfort heat</span>
+      <span><i class="sw idle"></i>Eco</span>
+      <span class="pricenow"><b id="pNow"></b> <span id="unit" class="muted"></span></span>
+    </div>
+    <div id="chart" class="chart"></div>
+    <div class="legend" id="tempLegend" hidden>
+      <span><i class="ln floor"></i>Floor</span>
+      <span><i class="ln room"></i>Room</span>
+      <span><i class="ln set"></i>Set to</span>
+    </div>
+    <div id="winCosts" class="wincosts"></div>
+    <div id="tip" class="tip" hidden></div>
+  </section>
+
+  <section>
+    <details id="cost">
+      <summary>
+        <h2>Cost</h2>
+        <span class="costnow"><b id="costToday">–</b> <span id="costCur" class="muted"></span><span class="muted"> so far today</span></span>
+        <svg class="chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <p class="muted small costsub"><span id="costSub"></span> <span class="info" role="button" tabindex="0" data-info="infoCost" aria-label="About these figures">i</span></p>
+      <p class="hint" id="infoCost" hidden>Planned assumes the heater runs through every comfort slot, so it's an upper bound. Saved compares it with a regular schedule: the same comfort times and temperatures, heated whatever the price.</p>
+      <p id="savedMonth" class="saved"></p>
+      <table id="summary" class="summary"></table>
+    </details>
+  </section>
+
+  <section id="tibberCard" hidden>
+    <h2>Connect Tibber</h2>
+    <p class="small">1. <a href="/api/tibber/login" target="_blank" rel="noopener">Log in with Tibber</a> and approve access.</p>
+    <p class="small">2. Tibber sends you back here. If the return page doesn't load, copy its full address and paste it here:</p>
+    <div class="row"><input id="cbUrl" placeholder="…/tibber/callback?code=…"><button id="cbSend" class="primary">Connect</button></div>
+  </section>
+
+  <section id="schedule">
+    <h2>Schedule</h2>
+    <form id="settings">
+      <label>Comfort temperature (°C) <input type="number" name="comfort_temp" min="5" max="35" step="1"></label>
+      <label>Eco temperature (°C) <input type="number" name="eco_temp" min="5" max="35" step="1"></label>
+      <label><span>Never heat above (<span class="cur"></span>/kWh)</span> <input type="number" name="max_price" step="0.01" data-inc="0.1" placeholder="off"></label>
+      <div class="label">Comfort times <span class="info" role="button" tabindex="0" data-info="infoWin" aria-label="About comfort times">i</span></div>
+      <p class="hint" id="infoWin" hidden>Comfort temperature during these times, starting a bit early so the floor is warm on time.</p>
+      <div id="windows"></div>
+      <button type="button" id="addWin" class="ghost">+ Add time</button>
+      <label>Start warming early (min) <input type="number" name="warmup_minutes" min="0" max="240" step="15"></label>
+      <details id="extra" class="extra">
+        <summary>
+          <span>Extra heating outside comfort times</span>
+          <span id="extraState" class="muted small"></span>
+          <svg class="chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </summary>
+        <label>Cheapest hours per day <input type="number" name="heat_hours" min="0" max="24" step="0.25" data-inc="0.5"></label>
+        <label><span>Spread over blocks of (h) <span class="info" role="button" tabindex="0" data-info="infoBlock" aria-label="About blocks">i</span></span> <input type="number" name="block_hours" min="1" max="24" step="1"></label>
+        <p class="hint" id="infoBlock" hidden>The cheapest share of every block gets comfort heat, so the floor never stays cold for long. Use 24 to just pick the cheapest hours of the day.</p>
+        <label><span>Always heat at or below (<span class="cur"></span>/kWh)</span> <input type="number" name="cheap_price" step="0.01" data-inc="0.1" placeholder="off"></label>
+      </details>
+      <label id="devRow" hidden>Thermostat <select name="device_id"></select></label>
+      <div class="row end"><span id="saved" class="muted small"></span><button type="submit" class="primary">Save</button></div>
+    </form>
+  </section>
+
+  <section>
+    <div class="row"><h2>Activity</h2><button id="refresh" class="ghost">Refresh now</button></div>
+    <ul id="log" class="log"></ul>
+  </section>
+  <footer id="version" class="muted small"></footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

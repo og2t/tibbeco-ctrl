@@ -1,0 +1,12 @@
+[Unit]
+Description=floorheat price-aware floor heating control
+After=network-online.target
+
+[Service]
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8080 --no-access-log
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,22 @@
+# Secrets and local state: never commit
+floorheat.env
+*.env
+!*.env.example
+data/
+tibber_tokens.json
+.pi-host
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated at deploy
+app/BUILD
+
+# Personal notes
+ideas.txt
+
+# macOS
+.DS_Store
