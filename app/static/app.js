@@ -516,6 +516,22 @@ window.addEventListener("resize", () => S && drawChart());
 document.addEventListener("visibilitychange", () => !document.hidden && load());
 setInterval(load, 30000);
 load();
+// Theme: Dark, Light, or System (follows the device), saved on this device.
+const darkMq = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const t = localStorage.getItem("theme") || "system";
+  document.documentElement.dataset.theme = t === "dark" || (t === "system" && darkMq.matches) ? "dark" : "light";
+  document.querySelectorAll("#theme button").forEach((b) => b.classList.toggle("on", b.dataset.theme === t));
+  if (S) render();
+}
+document.querySelectorAll("#theme button").forEach((b) =>
+  b.addEventListener("click", () => {
+    localStorage.setItem("theme", b.dataset.theme);
+    applyTheme();
+  }));
+darkMq.addEventListener("change", applyTheme);
+applyTheme();
+
 // Block pinch zoom: iOS Safari ignores user-scalable=no, so cancel its gesture and two-finger moves.
 document.addEventListener("gesturestart", (e) => e.preventDefault());
 document.addEventListener("touchmove", (e) => e.touches.length > 1 && e.preventDefault(), { passive: false });
