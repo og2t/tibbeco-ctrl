@@ -108,7 +108,11 @@ button.ghost { background: transparent; }
 .seg2 { grid-template-columns: repeat(2, auto); }
 .seg button { border: 0; background: transparent; color: var(--text-secondary); min-height: 38px; border-radius: 10px; font-weight: 600; padding: 6px 14px; }
 .seg button.on { background: var(--surface-1); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
-.seg4 button.on { background: var(--accent); color: #fff; }
+.seg4 button.on { color: #fff; }
+.seg4 button[data-mode="eco"].on { background: linear-gradient(160deg, #2463c9, #5aa2ec); }
+.seg4 button[data-mode="auto"].on { background: linear-gradient(90deg, #3478dc, #ea5a35); }
+.seg4 button[data-mode="comfort"].on { background: linear-gradient(160deg, #e4492f, #f39a5f); }
+.seg4 button[data-mode="off"].on { background: linear-gradient(160deg, #4a5566, #8492a6); }
 .seg button:disabled { opacity: .4; cursor: default; }
 select {
   -webkit-appearance: none; appearance: none; padding-right: 36px; cursor: pointer; background-color: var(--track); border-color: transparent;
