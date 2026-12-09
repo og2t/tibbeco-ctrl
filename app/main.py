@@ -192,13 +192,13 @@ def post_override(o: Override):
     if o.hours:
         until = now + timedelta(hours=o.hours)
     elif o.mode == "off":
-        until = None  # Off stays until Auto, for holidays
+        until = None  # Off stays until Schedule is tapped, for holidays
     elif o.mode == "eco":
         until = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)  # skip the rest of today
     else:
         until = ctl.next_change(now) or now + timedelta(hours=2)
     ctl.state["override"] = {"mode": o.mode, "until": until.isoformat() if until else None}
-    ctl.note(f"Manual {o.mode}" + (f" until {until:%a %H:%M}" if until else " until Auto"))
+    ctl.note(f"Manual {o.mode}" + (f" until {until:%a %H:%M}" if until else " until Schedule"))
     ctl.save()
     ctl.poke()
     return {"ok": True}
@@ -207,7 +207,7 @@ def post_override(o: Override):
 @app.delete("/api/override")
 def delete_override():
     ctl.state["override"] = None
-    ctl.note("Back to automatic")
+    ctl.note("Back to schedule")
     ctl.save()
     ctl.poke()
     return {"ok": True}

@@ -9,7 +9,7 @@ Price-aware control for an Ebeco EB-Therm 500 floor heating thermostat, using Ti
 3. **Never heat above** a price wins over everything: a comfort slot above it stays at eco.
 4. Optional extra heating outside comfort times: the cheapest hours of each day block, or any slot at or below a price.
 5. Every minute it checks what the thermostat should be doing and sends a change through the Ebeco Connect API only when needed. It reads the thermostat every 3 minutes, well under Ebeco's limit of 30 requests per minute.
-6. **Comfort** overrides the schedule until its next change. **Eco** lasts until midnight. **Off** stays off until you press **Auto**.
+6. The mode buttons are **Eco**, **Schedule**, **Comfort** and **Off**. **Eco** lasts until midnight. **Comfort** lasts until the schedule's next change. **Off** stays off until you press **Schedule**.
 
 The app keeps the thermostat on the **Manual** program and undoes changes made elsewhere (the Ebeco app, a Tibber power-up, a week program). Each such change is logged in Activity as "Changed outside this app", so turn off any other control of the thermostat.
 

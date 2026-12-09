@@ -42,7 +42,7 @@ class Controller:
         except (FileNotFoundError, ValueError):
             st = {}
         st["settings"] = {**planner.DEFAULT_SETTINGS, **st.get("settings", {})}
-        st["settings"]["auto"] = True  # the Auto mode button is the only on/off control now
+        st["settings"]["auto"] = True  # the Schedule mode button is the only on/off control now
         st.setdefault("override", None)
         st.setdefault("prices", [])
         st.setdefault("log", [])

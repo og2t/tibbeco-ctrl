@@ -57,7 +57,7 @@ function render() {
   document.querySelectorAll("#modes button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
   const Mode = ov && ov.mode[0].toUpperCase() + ov.mode.slice(1);
   $("#ovInfo").textContent = ov
-    ? ov.until ? `${Mode} ${untilStr(ov.until)} · then Auto` : `${Mode} until you tap Auto`
+    ? ov.until ? `${Mode} ${untilStr(ov.until)} · then Schedule` : `${Mode} until you tap Schedule`
     : `Following the schedule · ${scheduleNow()}`;
 
   $("#tibberCard").hidden = !(S.price_source === "tibber" && !S.price_connected);
