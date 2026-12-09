@@ -13,7 +13,7 @@ python3 -m py_compile "$HERE"/app/*.py
 
 date '+%Y-%m-%d %H:%M' > "$HERE/app/BUILD"
 rsync -a --exclude data/ --exclude .venv/ --exclude __pycache__/ --exclude tibbeco.env \
-  --exclude deploy.sh --exclude tests/ --exclude .git/ --exclude .pi-host \
+  --exclude deploy.sh --exclude tests/ --exclude docs/ --exclude .git/ --exclude .pi-host \
   --exclude Dockerfile --exclude compose.yaml --exclude .dockerignore --exclude .gitignore "$HERE/" "$PI:tibbeco-ctrl/"
 ssh "$PI" 'cd ~/tibbeco-ctrl && if [ -e ~/.config/systemd/user/tibbeco.service ]; then
   .venv/bin/pip install -q -r requirements.txt && systemctl --user restart tibbeco && echo "tibbeco restarted."

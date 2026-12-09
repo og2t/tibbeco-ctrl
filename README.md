@@ -2,6 +2,11 @@
 
 Price-aware control for an Ebeco EB-Therm 500 floor heating thermostat, using Tibber electricity prices. It's a small web app on port 8080 that you can add to your phone's home screen. Run it on a Raspberry Pi (installed in `~/tibbeco-ctrl` as the `tibbeco` service) or in Docker on any Mac, PC or Linux machine that stays on. Below, `<pi>` is your Pi's host name or IP address.
 
+<p>
+  <img src="docs/screenshot-main.webp" width="300" alt="Status, mode buttons and today's price and temperature graph">
+  <img src="docs/screenshot-settings.webp" width="300" alt="Cost so far today, savings and schedule settings">
+</p>
+
 ## How it works
 
 1. Fetches 15-minute electricity prices from Tibber (or elprisetjustnu.se) for today and tomorrow. Tomorrow's prices are published around 13:00.
@@ -42,6 +47,15 @@ This needs no sudo and no Docker. It runs as a user service on port 8080, so it 
 
 Open http://<pi>:8080, tap **Log in with Tibber** and approve access. Tibber sends you back to the app. If the return page doesn't load, copy its full address into the app and tap **Connect**. The app refreshes the login by itself after that. If it ever expires, the card comes back.
 
+### 4. Add it to your phone's home screen
+
+Open the app in the phone's browser, then:
+
+- **iPhone (Safari):** tap Share, then **Add to Home Screen**.
+- **Android (Chrome):** tap the ⋮ menu, then **Add to Home screen** (or **Install app**).
+
+It opens full screen like an app, with the Tibbeco icon.
+
 ### Everyday use (from the Mac)
 
 ```bash
@@ -69,7 +83,7 @@ Needs Docker Desktop (Mac, Windows) or Docker Engine (Linux). The computer must 
    docker compose up -d --build
    ```
 
-4. Open http://localhost:8080 and tap **Log in with Tibber**.
+4. Open http://localhost:8080 and tap **Log in with Tibber**. To use it from your phone, open the computer's address instead and add it to the home screen as in step 4 above.
 
 Settings, readings and the Tibber login are kept in `./data`, so they survive restarts and rebuilds. `restart: unless-stopped` starts it again after a reboot once Docker is running.
 
