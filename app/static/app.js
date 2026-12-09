@@ -28,7 +28,7 @@ async function load() {
   try {
     S = await api("/api/state");
   } catch (e) {
-    $("#errors").innerHTML = `<div class="err">Can't reach the Pi: ${e.message}</div>`;
+    $("#errors").innerHTML = `<div class="err">Can't reach the server: ${esc(e.message)}</div>`;
     return;
   }
   render();

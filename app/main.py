@@ -1,6 +1,7 @@
 """Web app and API for price-aware floor heating."""
 
 import asyncio
+import html
 import logging
 import os
 import secrets
@@ -10,7 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from fastapi import Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -97,6 +98,18 @@ def check_auth(creds: HTTPBasicCredentials | None = Depends(security)):
 
 app = FastAPI(lifespan=lifespan, dependencies=[Depends(check_auth)])
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.middleware("http")
+async def same_origin_only(request, call_next):
+    # Block other websites from changing state through the visitor's browser.
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        site = request.headers.get("sec-fetch-site")
+        origin = request.headers.get("origin")
+        host = request.headers.get("host", "")
+        if site in ("cross-site", "same-site") or (origin and origin.split("://", 1)[-1] != host):
+            return PlainTextResponse("Cross-site request blocked", 403)
+    return await call_next(request)
 
 
 @app.middleware("http")
@@ -238,11 +251,11 @@ def tibber_login():
 @app.get("/tibber/callback")
 async def tibber_callback(code: str = "", state: str = "", error: str = ""):
     if error:
-        return HTMLResponse(f"<p>Tibber login failed: {error}</p><p><a href='/'>Back</a></p>", 400)
+        return HTMLResponse(f"<p>Tibber login failed: {html.escape(error)}</p><p><a href='/'>Back</a></p>", 400)
     try:
         await tibber().complete_auth(code, state)
     except PriceError as e:
-        return HTMLResponse(f"<p>{e}</p><p><a href='/'>Back</a></p>", 400)
+        return HTMLResponse(f"<p>{html.escape(str(e))}</p><p><a href='/'>Back</a></p>", 400)
     ctl.note("Tibber connected")
     ctl._price_tried_at = None
     ctl.poke()

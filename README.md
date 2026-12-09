@@ -120,6 +120,13 @@ Needs Python 3.10 or newer; the Pi has 3.13.
 | `Dockerfile`, `compose.yaml` | Docker image and setup |
 | `deploy.sh`, `setup.sh`, `tibbeco.service` | Raspberry Pi install and deploy |
 
+## Security
+
+- The app has no login unless you set `APP_PASSWORD` in `tibbeco.env`. Keep it on your home network and don't forward port 8080 from your router. For access away from home, use a VPN such as WireGuard or Tailscale.
+- `APP_PASSWORD` uses HTTP Basic auth over plain HTTP, so it keeps out other people on your network but isn't encrypted.
+- Requests that change anything are refused when they come from another website.
+- `tibbeco.env` (your Ebeco password) and `data/` (the Tibber login) are created with owner-only permissions and are never committed.
+
 ## Notes
 
 - Times follow `TZ_NAME` in `tibbeco.env` (default `Europe/Stockholm`), in Docker too.
